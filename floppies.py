@@ -123,6 +123,14 @@ def generate(args):
     for i, (name, paths) in enumerate(vols.items(), 1):
         files = {"INSTALL.EXE": exe} if i == 1 else {}
         files[name] = b"".join(packed[p] for p in paths)
+        # Append host tools after the original files, retaining their clusters.
+        if i == 1:
+            files["PAIRLAB.PY"] = (ROOT / "bench" / "pairlab.py").read_bytes()
+            note = (ROOT / "floppy" / "RED55.TXT").read_text(encoding="ascii")
+            files["RED55.TXT"] = note.replace("\n", "\r\n").encode("ascii")
+            cluster = spc * 512
+            if sum((len(b) + cluster - 1) // cluster * cluster for b in files.values()) > capacity:
+                raise ValueError("Host files exceed the first disk's free clusters")
         dest = out / ("WFW%02d.IMG" % i)
         dest.write_bytes(floppy(geometry, i, files))
         raw, label, rows = read_floppy(dest)

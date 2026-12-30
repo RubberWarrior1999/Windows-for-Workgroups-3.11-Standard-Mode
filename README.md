@@ -2,6 +2,8 @@
 
 **Windows for Workgroups 3.11 en modo estándar de 16 bits sobre 80286 · revisión experimental R5**
 
+[Error 55 en dos VM de arranque simultáneo](bench/RED55.md) · El primer disquete generado incluye ahora PAIRLAB.PY y RED55.TXT para el coordinador del anfitrión. El ajuste de temporización requiere un emulador con control por pasos. Se conserva el instalador DOS.
+
 Rebuild the 286 desktop from your own English installation media. Includes a 16-bit DOS floppy installer, source code, a patch ledger and emulator measurements. No Microsoft or Novell media, firmware, accounts or prebuilt disks are distributed here.
 
 ## Para probarlo

@@ -1,0 +1,18 @@
+WfW 3.11 R5 - Error 55 al abrir dos conexiones a la vez en PairLab
+
+PAIRLAB.PY es para el coordinador Python del ANFITRION. No lo ejecute
+en DOS. INSTALL.EXE no necesita este archivo. El DOS y los controladores
+instalados siguen siendo los mismos.
+
+Copie PAIRLAB.PY al directorio del coordinador como pairlab.py. Use
+connection_round(a, b, elapsed_ms, deliver) una vez por ronda al iniciar
+NET USE en ambos invitados. elapsed_ms cuenta ms emulados desde el
+inicio comun. deliver(origen, destino) vacia el enlace privado existente
+tras cada paso. Mantenga los controles de recursos y el watchdog.
+El anfitrion debe ofrecer ejecucion por pasos y un enlace aislado.
+Consulte bench/RED55.md en el repositorio para ver el ejemplo.
+
+En hardware real o un emulador sin ese coordinador el modulo no se
+activa. Si falla una apertura simultanea, pruebe primero una conexion
+y despues la otra. Verifique nombres, recursos y permisos por separado.
+Este ensayo cubre solo el caso de temporizacion descrito.
