@@ -1,0 +1,306 @@
+{
+  "AM2100.DO_": {
+    "bytes": 6347,
+    "sha256": "cc675f62d4bf390343f5549f9206d50b64460a9cbdb0748da4fe4101ff8c8064"
+  },
+  "AVEXTRA.TXT": {
+    "bytes": 399,
+    "sha256": "1b75ff0877e31ab8af76edf1f2f715f327f0f220affd37c0b035414ec9d538ae"
+  },
+  "COMDEV.IN_": {
+    "bytes": 88,
+    "sha256": "c30a412462836834454875cadccd93c64667d13720cc31120a5534fcc5012d6b"
+  },
+  "DEPCA.DO_": {
+    "bytes": 11004,
+    "sha256": "972141544dc8fba5b62cfa370f7e3cec0f782a38edb6474bfe15dfca8fc6ee6d"
+  },
+  "E20ND.DO_": {
+    "bytes": 4656,
+    "sha256": "637a88ba235d2a033e1a4940883cb05d66b019517ceb14cea8e92438343fb5a6"
+  },
+  "E21ND.DO_": {
+    "bytes": 5229,
+    "sha256": "51c97962c7db17f98e8924638f685063be5ad5dd4c358f0064119db6764dca21"
+  },
+  "ELNK.DO_": {
+    "bytes": 5349,
+    "sha256": "ff01c1713f431f8bfa74ef92ad226a523266c0fa070124f191dec94603d5962a"
+  },
+  "ELNK16.DO_": {
+    "bytes": 7318,
+    "sha256": "a879272402227c93ad406ca8d8b4af7098703db9cc5c9a6b3ddd73489ae976b5"
+  },
+  "ELNK3.DO_": {
+    "bytes": 9606,
+    "sha256": "1d7aec2014c5930de0fc9842342d98bdbcbd385eadf37218290312fb5853f1f0"
+  },
+  "ELNKII.DO_": {
+    "bytes": 8172,
+    "sha256": "dea4711715748b860175ced3111353ecaae20f822a855aa36f4babf20607067c"
+  },
+  "ELNKMC.DO_": {
+    "bytes": 7454,
+    "sha256": "196895d7aa666aefed2b72218f1319666927e2ee8fb96f80701a883d8aab5fd4"
+  },
+  "ELNKPL.DO_": {
+    "bytes": 10308,
+    "sha256": "40f8efa9a0268ec12789d496d9e22933fc0d1907b3e68bc3e29d0bbc9a8c0acf"
+  },
+  "EXP16.DO_": {
+    "bytes": 7221,
+    "sha256": "9e28c68dba47e65ab01cd718e1fc4bb495d5c27b72a23e44cf8337f1f33ab0d7"
+  },
+  "EXPAND.EXE": {
+    "bytes": 16378,
+    "sha256": "a1b16338ded9262dace24f4b33a4f167a2a40f213a82fff97858ada7cfa6bb74"
+  },
+  "I82593.DO_": {
+    "bytes": 5276,
+    "sha256": "d731acf2576937b4e98cf3cb6819ad319f1ba789adcc696f744d4cd096340610"
+  },
+  "IBMTOK.DO_": {
+    "bytes": 7107,
+    "sha256": "2f2f38fecb328557ddfebfb9f6433af6d5dfa06c5cbc3bc856ed78c364bec49c"
+  },
+  "IFSHLP.SY_": {
+    "bytes": 3780,
+    "sha256": "1b6694dad896231ee3b42b97587a09057d8498e28f592a4a0935925f7464c18d"
+  },
+  "LICENSE.TXT": {
+    "bytes": 2925,
+    "sha256": "0ef847e801f5bf20f1fb70f70098c0d74a6563a0c034bd494a4a11fbcf645d9e"
+  },
+  "LM21DRV.UP_": {
+    "bytes": 589,
+    "sha256": "e387cceaf738a69fec4200366dbf0aecf713379c428d044e17ea5a88632cb922"
+  },
+  "MSDLC.EX_": {
+    "bytes": 24436,
+    "sha256": "591c3d2c177e637bbdda37fb327dc7c8e4c04936c274a8a5e7ff0e28634a81e5"
+  },
+  "NDIS39XR.DO_": {
+    "bytes": 12375,
+    "sha256": "6f3343d657e08d255c3918e1c8cec26c37b5d4d5af2554cbac29e2abd769882c"
+  },
+  "NDISHLP.SY_": {
+    "bytes": 3264,
+    "sha256": "0e63ebc8fc720f3b254585fa44d003fc7dbde89badc99b9f827ee97186f734a3"
+  },
+  "NE1000.DO_": {
+    "bytes": 9669,
+    "sha256": "e1033ce4e6f3c7aba5a33561022fba0b6186b33d461b580e3b2f3a13d19eeac5"
+  },
+  "NE2000.DO_": {
+    "bytes": 9918,
+    "sha256": "4a7416b192e31b181496ce1951f6a7e12ddbeca46c94845c3ff16e219b7fa9f8"
+  },
+  "NET.EX_": {
+    "bytes": 272977,
+    "sha256": "8aaca75ba7c0f2d50e39fd7a511533cf8394aa8f73ee5ef60abcd208bb3e06f4"
+  },
+  "NET.MS_": {
+    "bytes": 37657,
+    "sha256": "6144cebd9356866f4c7f0045678b3f7dea51b9e0c0527d919cf379d0b0a821a1"
+  },
+  "NETBIND.COM": {
+    "bytes": 8513,
+    "sha256": "72dfd0baa3080e1af56b54a9767ad1c65341be70504684139bb8668329864890"
+  },
+  "NETH.MS_": {
+    "bytes": 51567,
+    "sha256": "7db89bf5c169bc9f7583746eaf432123e017fcdf4a3ee7facbe7a2b1ba95d49f"
+  },
+  "NI6510.DO_": {
+    "bytes": 6300,
+    "sha256": "7addd6c8637ab59d0ddb1b919fae3d03e7605e1080d1f2600f11946e7e788f96"
+  },
+  "NWLINK.EXE": {
+    "bytes": 27670,
+    "sha256": "4a2c05d7dd0d0b7933acbf3eebd74022836e77579bdbbd634e4eb254ee2c702f"
+  },
+  "OEMDLC.INF": {
+    "bytes": 688,
+    "sha256": "6543f5c849d014dcb9aa948020929f05eb9f41e6310c08925f7b595f7de22464"
+  },
+  "OEMODI.IN_": {
+    "bytes": 294,
+    "sha256": "48f339cdb8068c9644cda92200864a60294dba0d8f234547e88e806ebf5e3ab4"
+  },
+  "OEMRAS.IN_": {
+    "bytes": 579,
+    "sha256": "c0c00496b3a87f54065dd87becaffc745b4f423f47377910d0feed0a67d67af7"
+  },
+  "OEMTCPIP.INF": {
+    "bytes": 1673,
+    "sha256": "76a517aab4ce3f838e484cc2d66e4c44a3cd84e9e6c73e99bc55d63c21003d2a"
+  },
+  "OLITOK.DO_": {
+    "bytes": 35187,
+    "sha256": "ebae98933d823a86f5605994523a2467ef967d2db40fa9036d8cb82225530fd6"
+  },
+  "PE2NDIS.DO_": {
+    "bytes": 26306,
+    "sha256": "9f5752dafcbf329bdcc089b7d95ccba1fb066573941c1ba3b94fd71302b581e9"
+  },
+  "PENDIS.DO_": {
+    "bytes": 18041,
+    "sha256": "6f0f1dbe9199890ee2972a4c89c5729e97a233d3dee57b87b2fc597921634d6f"
+  },
+  "PRO4.DO_": {
+    "bytes": 13718,
+    "sha256": "5c2e7750c9bde2007b6d86f59f232252743710ce3afdb190940f8f7a005198b4"
+  },
+  "PRORAPM.DW_": {
+    "bytes": 30224,
+    "sha256": "62f3abfd08ed8ef3904b82885c571cfb08fe2692aeaf4d2658dbf7f513b98833"
+  },
+  "PROTMAN.DO_": {
+    "bytes": 9230,
+    "sha256": "50712e3d13efa70ba2090a6c1c46a09b7d1d48613da5180fde2dcf756e6ce501"
+  },
+  "PROTMAN.EX_": {
+    "bytes": 6035,
+    "sha256": "0bfe1d220205995a4f34ef98800d3012136997b172ef35ead31d932ab6cba4df"
+  },
+  "RASCOPY.BA_": {
+    "bytes": 1094,
+    "sha256": "8cf5c11e59e4a7809887f58ba676c543fdba8d85ea09f6d467cce0eb5ee93523"
+  },
+  "README.TXT": {
+    "bytes": 18194,
+    "sha256": "db1b2b516ce98e7fde0482b63f3da98c8f4154293db95a78a523cc0fd6dda748"
+  },
+  "SETUP.EXE": {
+    "bytes": 286032,
+    "sha256": "19653676086a19a2f7d5e9296d587abf38258c3cc9e839a85e61a317a3afd023"
+  },
+  "SMCMAC.DO_": {
+    "bytes": 11706,
+    "sha256": "c79e3bd9929c1f57fc2caec6a792ba6f224d14794e6d8741de8b88c5ef3f247c"
+  },
+  "SMC_ARC.DO_": {
+    "bytes": 12273,
+    "sha256": "7b9e251ae8c0e59c6b28a9d6f4f80215bcb2b07132da8d37173b1a466396660b"
+  },
+  "STRN.DO_": {
+    "bytes": 30176,
+    "sha256": "7287c723bafee824e46762f5307fcb532183df6b3220bb7cea94d78f54412b8d"
+  },
+  "TLNK.DO_": {
+    "bytes": 6659,
+    "sha256": "596fd844a81b925a8f9ace7a10bb4940fb711622dcf0657e58f8150f59598f75"
+  },
+  "WCNET.INF": {
+    "bytes": 37231,
+    "sha256": "f841a8cc3e715337ae764b30c6591a8a3b3a5dad9e52b79093c6cdc46928f183"
+  },
+  "WCSETUP.INF": {
+    "bytes": 1477,
+    "sha256": "f01fe75cd55b56ef804937fb7ad50cb0612d1a6c6256fa4ee96cf04ce5874b51"
+  },
+  "WCSYS.INI": {
+    "bytes": 177,
+    "sha256": "14755781775a350f9c6c327e9efff6c2fd9e3d9dccf629e644b72cb63fa4b243"
+  },
+  "WORKGRP.SY_": {
+    "bytes": 84,
+    "sha256": "1c27933532e3943e7be5f61ca5963d17651e22aaeceb2b6dd21cb5059d09be26"
+  },
+  "ADDNAME.EX_": {
+    "bytes": 14032,
+    "sha256": "375b4072216b35095f86e9025c6ca132a2d8530e37f69a0f9a92fb5751513fd5"
+  },
+  "DNR.EX_": {
+    "bytes": 17336,
+    "sha256": "d1ffd482b1164b247c4bb5a9441236282130dc2f4bfa52b0613b5d673f4c1e1f"
+  },
+  "EMSBFR.EX_": {
+    "bytes": 1407,
+    "sha256": "121a7f5b2ebff76538aa19ada45d2b9574913301434b0f83cc0f92f097ca04a2"
+  },
+  "HOSTS": {
+    "bytes": 715,
+    "sha256": "fc38cab01f6c75c5fe1944cfcdd752eb6d00b349b4915d90fdf261633896baaf"
+  },
+  "IPCONFIG.EX_": {
+    "bytes": 8509,
+    "sha256": "9b0cd35fc31cf45dd8f4d94346248420791179c278a6fb8bdb420772074933da"
+  },
+  "LMHOSTS": {
+    "bytes": 817,
+    "sha256": "a0cc1796c8ed40bd3c59750a19c0b95a88f01386daf0c53e231c0699f8c7c5da"
+  },
+  "NEMM.DO_": {
+    "bytes": 1764,
+    "sha256": "e998a5a85e1d19be22ddc3449fdf5df572ad2fa71a094ad791d9afe0b130e055"
+  },
+  "NETWORKS": {
+    "bytes": 395,
+    "sha256": "44dc036c697f0486977fc59b1bd82c6259f34504927d49386edd964402a44c24"
+  },
+  "NMTSR.EX_": {
+    "bytes": 12434,
+    "sha256": "e8b01809c8bc6b5195633b207f78ee30239da43492d54c4eef4f22c87b153348"
+  },
+  "PING.EX_": {
+    "bytes": 47277,
+    "sha256": "8edd34c68c095ee91f953e42221789323d89f7f7f4bf34c517c4d695088f0505"
+  },
+  "PROTOCOL": {
+    "bytes": 795,
+    "sha256": "dd79aec576c915c006fa880496fd7118b5ede7630f75a51a01b11e8bde180ffe"
+  },
+  "SERVICES": {
+    "bytes": 5973,
+    "sha256": "702a9db3c3cb34538ff91e41dcae82b828656be6e88d71facccdc7a4fe6fa09a"
+  },
+  "SOCKETS.EX_": {
+    "bytes": 27497,
+    "sha256": "b4df8d2271639dc302e2351aadd82d998cdff4ae5d534a7065379a258ae3cec2"
+  },
+  "TCPDRV.DO_": {
+    "bytes": 2810,
+    "sha256": "f74bfd3acc89ecc97550865c6d67e9ab66c06e7513915723a23d46b122a22f6a"
+  },
+  "TCPTSR.EX_": {
+    "bytes": 48433,
+    "sha256": "0d7fe3f8df3455f39d53f8bb486b0050b06c43cec1ed0db5ec457e20da0b4e57"
+  },
+  "TCPUTILS.INI": {
+    "bytes": 233,
+    "sha256": "2cb6d18137d68fe1895f3339943ed0eed00210b8974afb60e15ad99ab56b61a0"
+  },
+  "TINYRFC.EX_": {
+    "bytes": 23561,
+    "sha256": "73abe4b4876a0d253d548e28cc617215ca47d4f7d76a739b55d1c91a3ed61a31"
+  },
+  "UMB.CO_": {
+    "bytes": 2353,
+    "sha256": "0730c77e6e18192bc5766b63f755f465514054e4a57a1138547b82cae9b8bc6f"
+  },
+  "VBAPI.386": {
+    "bytes": 9524,
+    "sha256": "4cc03471c5685aadffe7d62c43a76b98d15cda937306974b35fa9fb68fcb3414"
+  },
+  "VSOCKETS.386": {
+    "bytes": 9535,
+    "sha256": "1288f5011d57b88f0a1e0b142afc01590e83c743042514a901fbd18716f357cf"
+  },
+  "WINSOCK.DL_": {
+    "bytes": 25236,
+    "sha256": "dd074d83d4f0ddb41656444b7095beeb8252dfc298d0c9d0573ff4f14c723860"
+  },
+  "WIN_SOCK.DL_": {
+    "bytes": 16122,
+    "sha256": "e94a2122a6cb72cd282d807cb0c58b8c1ee009656510adc8d0fe8a453e6e224a"
+  },
+  "WSAHDAPP.EX_": {
+    "bytes": 3271,
+    "sha256": "80eda88fad90e5d91aedf09d463be8bdc6bd48dcb44a11d353a9c03ad50ef507"
+  },
+  "WSOCKETS.DL_": {
+    "bytes": 15862,
+    "sha256": "bb6b7788b26a490c3c5cf3e2c182dfb66ea72b39c926600851b2dc3d1a6f0676"
+  }
+}

@@ -1,0 +1,11 @@
+﻿id,prueba,estado,recibos,evidencia
+RC2-IPXW-INIT,Inicialización cierre Win16,PASA_PERFIL_DERIVADO,282-VERIFIED.json | 283-VERIFIED.json,"Identificador válido, terminación y cuatro cargas con descarga comprobada. TBMI autorizado."
+RC2-IPXW-SOCKET,Abrir cerrar sockets Win16,PASA_PERFIL_DERIVADO,282-VERIFIED.json | 283-VERIFIED.json,"Tres sockets, duplicado FFh, cierre y reapertura del mismo número."
+RC2-IPXW-BIDI,Datagramas Win16 bidireccionales,PASA_PERFIL_DERIVADO,282-VERIFIED.json,"Banco aislado. Ocho datagramas por sentido, 1.600 bytes IPX por sentido con cabeceras y datos exactos."
+RC2-IPXW-BROADCAST,Broadcast Win16,PASA_PERFIL_DERIVADO,282-VERIFIED.json,Cuatro difusiones por sentido. Las dos escuchas de otros sockets permanecieron pendientes e intactas.
+RC2-IPXW-MULTI,Múltiples sockets Win16,PASA_PERFIL_DERIVADO,282-VERIFIED.json,"Tres sockets simultáneos, selección rotativa y ocho comprobaciones de guardas."
+RC2-IPXW-SIZES,Tamaños válidos Win16,PASA_PERFIL_DERIVADO,282-VERIFIED.json | 283-VERIFIED.json,"Ocho tamaños locales de 32 a 576 bytes, dos fragmentos y guardas. En red, 38, 62, 158 y 542 bytes. Descriptores de tamaño exacto."
+RC2-IPXW-ASYNC,Asíncrono Win16,PASA_PERFIL_DERIVADO,282-VERIFIED.json,"Sondeo público, ocho mensajes procesados con tres escuchas activas y una entrega por solicitud."
+RC2-IPXW-CANCEL,Cancelación Win16,PASA_PERFIL_DERIVADO,282-VERIFIED.json | 283-VERIFIED.json,"16 cancelaciones FCh, segundo intento FFh y buffers intactos. 32 cancelaciones locales seguidas de entrega con el ECB reutilizado."
+RC2-IPXW-RECOVER,Errores y limpieza Win16,PASA_PERFIL_DERIVADO,282-VERIFIED.json | 283-VERIFIED.json,"Tras FFh se reutilizaron recursos en cuatro ciclos. Retorno normal a DOS, IPX operativo y 44 bytes DOS/XMS idénticos."
+RC2-IPXW-COEXIST,Coexistencia DOS Windows,PASA_PERFIL_DERIVADO,281-VERIFIED.json,"Escucha DOS activa al entrar en Windows. Duplicado FFh, entrega exacta de 64 bytes y reapertura por DOS."

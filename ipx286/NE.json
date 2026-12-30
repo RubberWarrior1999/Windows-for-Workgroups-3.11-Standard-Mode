@@ -1,0 +1,113 @@
+{
+  "IPX286.DLL": {
+    "module": "IPX286",
+    "flags": "0x8301",
+    "dll": true,
+    "segments": 2,
+    "imports": [
+      "KERNEL",
+      "USER",
+      "TOOLHELP"
+    ],
+    "exports": {
+      "IPXRELINQUISHCONTROL": 1,
+      "R5TIMER": 2,
+      "IPXYIELD": 3,
+      "R5BROKERNOTICE": 4,
+      "R5BROKERATTACH": 5,
+      "R5BROKERCANCLOSE": 6,
+      "R5BROKERDETACH": 7,
+      "R5BROKERMESSAGE": 8,
+      "IPXINITIALIZE": 9,
+      "IPX286VERSION": 10,
+      "IPXOPENSOCKET": 11,
+      "IPXLISTENFORPACKET": 12,
+      "IPXSENDPACKET": 13,
+      "IPXCANCELEVENT": 14,
+      "IPXCLOSESOCKET": 15,
+      "IPXGETINTERNETWORKADDRESS": 16,
+      "IPXGETLOCALTARGET": 17,
+      "IPXGETMAXPACKETSIZE": 18,
+      "R5QUERY": 19,
+      "R5TERMINATE": 20,
+      "WEP": 21,
+      "IPX286SHUTDOWN": 22
+    },
+    "bytes": 9890,
+    "sha256": "734ccb15b80332cd89054431bb918b082fef772817b970e143d09a495b7d25e2"
+  },
+  "IX286SRV.EXE": {
+    "module": "IX286SRV",
+    "flags": "0x302",
+    "dll": false,
+    "segments": 2,
+    "imports": [
+      "KERNEL",
+      "USER"
+    ],
+    "exports": {
+      "PROC": 1
+    },
+    "bytes": 2644,
+    "sha256": "4eaff6972b7cf262d79bc553c9b3b8b8916f144f6c71e86dfa1b5b16cfc75672"
+  },
+  "R7RECOV.EXE": {
+    "module": "R7RECOV",
+    "flags": "0x302",
+    "dll": false,
+    "segments": 2,
+    "imports": [
+      "USER",
+      "KERNEL",
+      "KEYBOARD"
+    ],
+    "exports": {
+      "OUTERCLOSE_": 1,
+      "INNERCLOSE_": 2,
+      "DURINGTERMINATE_": 3
+    },
+    "bytes": 19492,
+    "sha256": "6eed1485dc0f3d5dc11ae2dc43d1cc954845dcecddcf11470179d073c2ae07bc"
+  },
+  "R8LIVE.EXE": {
+    "module": "R8LIVE",
+    "flags": "0x302",
+    "dll": false,
+    "segments": 2,
+    "imports": [
+      "USER",
+      "KERNEL",
+      "KEYBOARD"
+    ],
+    "exports": {},
+    "bytes": 21212,
+    "sha256": "ba9eed9927f2a76838efe5414bb66fe09250888bb587ea3b60078f6fdf465c2d"
+  },
+  "R8ECHO.EXE": {
+    "module": "R8ECHO",
+    "flags": "0x302",
+    "dll": false,
+    "segments": 2,
+    "imports": [
+      "USER",
+      "KERNEL",
+      "KEYBOARD"
+    ],
+    "exports": {},
+    "bytes": 21188,
+    "sha256": "a92e76d8c778cd08b02c74f5d1557f3fde28c0fda77960179a312a4034613a18"
+  },
+  "IXEXIT.EXE": {
+    "module": "IXEXIT",
+    "flags": "0x302",
+    "dll": false,
+    "segments": 2,
+    "imports": [
+      "KERNEL",
+      "USER"
+    ],
+    "exports": {},
+    "bytes": 2186,
+    "sha256": "468988b1716902c202cea8a800834af0d7ad4bb806e310e286bca9333a62ebaf"
+  }
+}

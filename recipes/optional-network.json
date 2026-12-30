@@ -1,0 +1,10 @@
+{
+  "original": "0e69d44579a1a872dab2e7b6c82c1f63aa9a65eaaed132bbd5f82018e771a138",
+  "candidate": "79b530c8f17c731ba1b8bc68833fbe672af752a7358135f8105a39c0780a8971",
+  "file_offset": 5619,
+  "NE": "0001:08B3",
+  "before": "75 0D",
+  "after": "EB 0D",
+  "destination": "0001:08C2",
+  "scope": "Private Standard 286, MSIPX + TBMI, cooperative Win16 clients only"
+}

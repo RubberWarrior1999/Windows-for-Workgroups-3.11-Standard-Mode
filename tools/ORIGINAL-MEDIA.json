@@ -1,0 +1,99 @@
+{
+  "format": "std286-original-media-v1",
+  "scope": "Exact lab original English edition identification by content; not publisher signature authentication. No payload embedded.",
+  "floppies": {
+    "en": [
+      {
+        "name": "WfW311-1.img",
+        "bytes": 1474560,
+        "sha256": "af454346dfd63c43a4cd2fc13d9b299f0554c8c999730b5057e52de97be26855"
+      },
+      {
+        "name": "WfW311-2.img",
+        "bytes": 1474560,
+        "sha256": "d4162c508958f0af32043602d2ac672505ef213621d4e77d2a22ea146248485f"
+      },
+      {
+        "name": "WfW311-3.img",
+        "bytes": 1474560,
+        "sha256": "93666dca8a77ed27dcbdf0bcdfa6cd2666c4ce8c8a8bd74cba3ae54530316161"
+      },
+      {
+        "name": "WfW311-4.img",
+        "bytes": 1474560,
+        "sha256": "bceddeccb328e6dd537e678f288eed820bbccd1ed4d1d7bd3dfc351e9a17bb92"
+      },
+      {
+        "name": "WfW311-5.img",
+        "bytes": 1474560,
+        "sha256": "7cd72421422c858accea61e71be6e0a8501552673f12e2b8eeeb5aa003e113f2"
+      },
+      {
+        "name": "WfW311-6.img",
+        "bytes": 1474560,
+        "sha256": "25a8b03b622b6081f1cab2fc0595b9164929e72c16bbde5763bb8ce8566c4447"
+      },
+      {
+        "name": "WfW311-7.img",
+        "bytes": 1474560,
+        "sha256": "880e39d3dfb830f8c0b8ce9a5448e4da8bc9986c041df924338dddcb810dc88d"
+      },
+      {
+        "name": "WfW311-8.img",
+        "bytes": 1474560,
+        "sha256": "b741a470cb0adede04e949f795abcf8e6214d930b7c41caeb908c5e4ec949694"
+      }
+    ],
+    "win311-en": [
+      {
+        "name": "DISK1.IMG",
+        "bytes": 1474560,
+        "sha256": "bfe61ee42e61add2442bffa20b39996557835f54057b9efef19b05f92173a778"
+      },
+      {
+        "name": "DISK2.IMG",
+        "bytes": 1474560,
+        "sha256": "56a2afc50ab3fc49825764af01c81bdd8d11411012e8553e18dc48f61c3590ff"
+      },
+      {
+        "name": "DISK3.IMG",
+        "bytes": 1474560,
+        "sha256": "3ea9110e04337da2873f53e472243873b28256b34ec70dc217eb73975361b6f0"
+      },
+      {
+        "name": "DISK4.IMG",
+        "bytes": 1474560,
+        "sha256": "13538166b2bfb988a76bb72657fcedf444a1ea5b22cc6444fa1130a01f8d2bba"
+      },
+      {
+        "name": "DISK5.IMG",
+        "bytes": 1474560,
+        "sha256": "9d702c60162014bd50dd4875577f4783156b9949cbd072df58e93361028c8df7"
+      },
+      {
+        "name": "DISK6.IMG",
+        "bytes": 1474560,
+        "sha256": "d6b9736df3962c2e0a052e207cf7074055a194effdafd7c0d71f998de3862477"
+      }
+    ]
+  },
+  "containers": {
+    "wg1049": {
+      "bytes": 303816,
+      "sha256": "83942f4f97873d7e934c06be5acbe1c7554f5aa2a885deb39e96015c60c999c1"
+    },
+    "msclient1": {
+      "bytes": 864723,
+      "sha256": "c42155ff2773b3ae01116d1acef37fdbf87aa74e057ae4146480d7a66ca05a78"
+    },
+    "msclient2": {
+      "bytes": 288142,
+      "sha256": "72f594c14c651a5875669faea69fe823063732bcb64f8c21b8510275469da22a"
+    }
+  },
+  "reader_provenance": {
+    "COPYING.LIB": "a190dc9c8043755d90f8b0a75fa66b9e42d4af4c980bf5ddc633f0124db3cee7",
+    "fat12_szdd.py": "4d99acb7c4255dc6080f5d4be3fbc7b5618caf5d9eedcccc22788e81a2fa5191",
+    "kwaj_lgpl.py": "4e26f5d773bde84d94054d345aa54d22fd9e4c4a87114b892f1724a6c00b205a"
+  }
+}
