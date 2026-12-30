@@ -1,0 +1,26 @@
+TCP286 - Complemento opcional de laboratorio. MS-DOS 6.22 y NE2000.
+Usar solo en una red privada aislada, sin puerta de enlace ni Internet.
+Comprobar la IRQ y la base de E/S en NODEA.INI antes de comenzar.
+Reservar 2 MiB. Guardar una copia del disco, CONFIG.SYS y AUTOEXEC.BAT.
+
+Con el escritorio R5 instalado, iniciar DOS limpio. En C:\ ejecutar
+A:\TCPSET A en un equipo y A:\TCPSET B en el otro. Cada uno recibe su
+propia IP de prueba (192.0.2.1 y 192.0.2.2, mascara 255.255.255.0).
+C:\TCP286 debe estar libre. El lote no modifica el arranque ni Windows.
+
+Usar CONFIG.TCP como referencia para un perfil separado de arranque DOS.
+Conservar los controladores de disco necesarios. No cargar otro gestor
+de protocolo, otra copia de la tarjeta ni el perfil de red normal.
+Integrar AUTO.TCP en AUTOEXEC.BAT. Al reiniciar en STD286 el lote llama
+a TCPON.BAT una sola vez. Esperar TCP286_READY. Desde C:\ usar WIN /S
+o WIN /2. WIN automatico elige el perfil segun CPU. WIN /3 requiere un
+386 y el perfil WFW386 con una instalacion mejorada y TCP/IP-32 aparte.
+Si el perfil no corresponde, reiniciar DOS con el perfil adecuado.
+Probar PING 192.0.2.2 -n3 desde A y PING 192.0.2.1 -n3 desde B.
+Si existe WEB286.EXE, usar Archivo > Ejecutar en ambos Windows.
+Primero C:\TCP286\WEB286.EXE A, luego C:\TCP286\WEB286.EXE B.
+Es una prueba HTTP de una sola pagina en el puerto 8080. Los sockets
+son bloqueantes. Usar dos equipos listos sin documentos abiertos.
+No usar el argumento TEST del banco automatizado, que sale de Windows.
+Para volver al perfil anterior restaurar el arranque y reiniciar.
+No instalar DLL sobre otras versiones. Conservar el disquete anterior.

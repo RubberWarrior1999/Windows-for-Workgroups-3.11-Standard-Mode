@@ -59,6 +59,15 @@ python -m pip install unicorn==2.1.4
 python -B tests\check_dos.py "$d\1440K"
 ```
 
+El juego predeterminado incorpora U, R y el alias /2. Lee [los cambios de WIN.COM y las pruebas](UPGRADE-S2.md). Para verificar el selector y ensayar la actualización con una copia local anterior usa
+
+```powershell
+python -B tests\check_modes.py "$d\desktop-r5.img"
+python -B tests\check_upgrade.py "$d\1440K" "$m\anterior\WINDOWS"
+```
+
+Los disquetes opcionales de [TCP/IP](TCPIP.md) y de [clientes](CLIENTES.md) se preparan después. Las dos opciones de imagen FAT16 que siguen conservan sus cargadores de referencia.
+
 ### Opción B · Imagen FAT16 en una VM aislada
 
 Crea una copia de desktop-r5.img. El disco mide 33.546.240 bytes. Usa 65 cilindros, 16 cabezas y 63 sectores, una BIOS propia compatible, IDE, 80286, VGA y 8 MiB para la primera prueba. Monta exclusivamente la copia de prueba como C: y dos622-sys.img como A:. Arranca desde A:. Su lote ejecuta SYS C: automáticamente, por lo que **solo debes usarlo con el disco de prueba**. Comprueba `System transferred` y C:\FSYS.OK. Si aparece FSYS.BAD conserva el disco y revisa el fallo. Apaga, retira A: e inicia el disco duro. La receta de VM fija la fecha a diciembre de 1994 y ejecuta WIN /S. Comprueba los grupos, C:\GRPINIT.LOG, la salida normal a DOS y WINDOWS_RETURNED en C:\FBOOT.LOG. Reinicia y comprueba la persistencia.

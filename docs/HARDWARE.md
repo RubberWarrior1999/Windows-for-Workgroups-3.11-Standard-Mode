@@ -2,6 +2,12 @@
 
 **Prueba experimental para un equipo de reserva.** El instalador se ha ejecutado con la CPU y los servicios de disco simulados. Quedan por verificar una disquetera real, la BIOS, el arranque y los controladores de una máquina física. Usa un disco duro de prueba con copia de seguridad. No hace falta que el disco tenga la geometría de la imagen de laboratorio.
 
+## Actualización y restauración en Upgrade286 S2
+
+Antes de arrancar, crea una copia completa del disco y lee UPGRADE.TXT del primer disquete. Para actualizar, deja la instalación anterior en C:\WINDOWS, arranca DOS limpio en C:\ y ejecuta A:\INSTALL.EXE. Pulsa U e Y. Lee los discos en el orden indicado. Revisa CONFIG.R5 y la configuración de DOS, reinicia y ejecuta C:\WFW.BAT. Para recuperar Windows desde DOS usa el mismo disquete, pulsa R e Y, y revierte manualmente los cambios de arranque que hayas realizado.
+
+Los requisitos de carpetas vacías y la tecla Y inicial de los pasos 2 a 4 se aplican solo a una instalación limpia. La actualización guarda la instalación previa en WINOLD y traslada preferencias seleccionadas. Si existía C:\NET, la nueva red se prepara en C:\R5NET y necesita revisión manual antes de configurarla.
+
 ## Elegir un solo juego
 
 La sección `[disks]` de `SETUP.INF` del primer disquete inglés original identifica ocho discos de 1,44 MB. R5 conserva ese número en 3½″ HD mediante compresión DEFLATE por archivo. La distribución, el contenido y el instalador son propios del proyecto. Los discos originales de Microsoft no se mezclan con éstos.
@@ -33,4 +39,4 @@ LASTDRIVE=Z
 6. Reinicia desde C:, comprueba la memoria extendida con MEM y ejecuta `C:\WFW.BAT`. Ese lote prepara PATH y TEMP y abre `WIN /S`. El primer arranque usa NOMOUSE.DRV y se maneja con teclado. GRPINIT crea los grupos Main, Accessories y Network mediante DDE y retira su entrada de inicio. Comprueba C:\GRPINIT.LOG, crea y vuelve a abrir un documento en Bloc de notas, sal de Windows, vuelve a entrar y comprueba los grupos y el documento.
 7. Si Windows falla, vuelve al arranque DOS guardado. El instalador deja intactos el arranque, CONFIG.SYS, AUTOEXEC.BAT, las particiones, la fecha y la hora del equipo. Para revertir todos los archivos usa la copia previa.
 
-El juego instala 615 componentes del escritorio, los cuatro INI iniciales, el inicializador de grupos, un archivo de TEMP y dos archivos de ayuda para DOS. MS-DOS se aporta aparte. La red, el servidor, Mail y Schedule+ requieren configuración adicional. No se incluyen cuentas ni perfiles de red preconfigurados. Las herramientas de preparación de red del repositorio son para copias de imágenes de laboratorio, nunca para escribir en un disco físico.
+El juego instala 615 componentes del escritorio (614 idénticos a R5 y WIN.COM S2), los cuatro INI iniciales, el inicializador de grupos, un archivo de TEMP y dos archivos de ayuda para DOS. MS-DOS se aporta aparte. La red, el servidor, Mail y Schedule+ requieren configuración adicional. No se incluyen cuentas ni perfiles de red preconfigurados. Las herramientas de preparación de red del repositorio son para copias de imágenes de laboratorio, nunca para escribir en un disco físico.

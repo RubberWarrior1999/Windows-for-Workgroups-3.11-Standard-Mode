@@ -84,7 +84,7 @@ def installer(vols, items, watcom, nasm):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         (work / "files.h").write_bytes(("\n".join(lines) + "\n").encode())
-        for name in ["start.asm", "install.c"]:
+        for name in ["start.asm", "install.c", "upgrade.h"]:
             shutil.copyfile(ROOT / "floppy" / name, work / name)
         nt = watcom.resolve() / "binnt64"
         env = dict(os.environ, WATCOM=str(watcom.resolve()))
@@ -96,8 +96,21 @@ def installer(vols, items, watcom, nasm):
         return (work / "install.exe").read_bytes()
 
 
+def standard_alias(win):
+    """Route the existing /2 comparison to the pinned R5 /S handler."""
+    if sha(win) != "542940672fb9ba2185bc7a32a52ec4a6ba496199ab533eaa92ebc68862a20ddc":
+        raise ValueError("Expected original R5 WIN.COM")
+    if win[0x268b:0x26a5] != bytes.fromhex("3c737506e95cf39090904eac3c327506b8c71ae9e1003c33750d"):
+        raise ValueError("Unexpected command parser")
+    dest = 0x2692 + struct.unpack_from("<h",win,0x2690)[0]
+    assert dest == 0x19ee
+    branch = b"\xe9" + struct.pack("<h",dest-0x269e) + b"\x90"*3
+    return win[:0x269b] + branch + win[0x26a1:]
+
 def generate(args):
     items = payload(args.disk.read_bytes())
+    if not args.original_switches:
+        items["WINDOWS/WIN.COM"] = standard_alias(items["WINDOWS/WIN.COM"])
     geometry = GEOMETRY[args.size]
     sec, _, spc, entries, fat, _ = geometry
     capacity = (sec - 1 - 2 * fat - entries // 16) // spc * spc * 512
@@ -128,6 +141,8 @@ def generate(args):
             files["PAIRLAB.PY"] = (ROOT / "bench" / "pairlab.py").read_bytes()
             note = (ROOT / "floppy" / "RED55.TXT").read_text(encoding="ascii")
             files["RED55.TXT"] = note.replace("\n", "\r\n").encode("ascii")
+            note = (ROOT / "floppy" / "UPGRADE.TXT").read_text(encoding="ascii")
+            files["UPGRADE.TXT"] = note.replace("\n", "\r\n").encode("ascii")
             cluster = spc * 512
             if sum((len(b) + cluster - 1) // cluster * cluster for b in files.values()) > capacity:
                 raise ValueError("Host files exceed the first disk's free clusters")
@@ -157,4 +172,5 @@ if __name__ == "__main__":
     parser.add_argument("--size", type=int, choices=GEOMETRY, default=1440)
     parser.add_argument("--watcom", type=Path, required=True)
     parser.add_argument("--nasm", type=Path, required=True)
+    parser.add_argument("--original-switches",action="store_true",help="Reproduce the first Upgrade286 release before /2 support")
     generate(parser.parse_args())

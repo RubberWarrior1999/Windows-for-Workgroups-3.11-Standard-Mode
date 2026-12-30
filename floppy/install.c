@@ -30,6 +30,7 @@ static byte win[32768], input[512], lengths[320];
 static word pos, avail, bitbuf, nbits, wp;
 static int src, dst;
 static dword count, limit, crc, table[256];
+#include "upgrade.h"
 static void fail(void) {
     say("\r\nError: check floppy, free space and destination. Partial files may remain.\r\n$");
     quit();
@@ -131,7 +132,7 @@ static void inflate(File *file) {
     word last,kind,s,n,d,e;
     int f;
     count=0; limit=file->size; wp=nbits=bitbuf=0; crc=~0UL;
-    dst=create(file->name);
+    dst=create(destination(file->name));
     if (dst<0) fail();
     do {
         last=bits(1); kind=bits(2);
@@ -170,7 +171,7 @@ static void inflate(File *file) {
     if (n && putbytes(dst,win+(wp-n),n)!=n) fail();
     if (closefile(dst) || count!=limit || ~crc!=file->crc) fail();
     /* Read the closed file back, independently of the decompression window. */
-    f=openvol(file->name);
+    f=openvol(destination(file->name));
     if (f<0) fail();
     crc=~0UL; count=0;
     for (;;) {
@@ -186,13 +187,19 @@ static void inflate(File *file) {
 void install(void) {
     word i,j,k=0;
     dword c;
-    say("\r\nWfW 3.11 Standard Mode / R5 desktop / 286\r\n"
-        "Use a clean DOS C: with 32 MiB free. No existing files replaced.\r\n"
-        "Creates C:\\WINDOWS, C:\\NET and C:\\TEMP. Press Y to install: $");
-    i=key();
-    if (i!='Y' && i!='y') quit();
-    if (makedir("C:\\WINDOWS") || makedir("C:\\WINDOWS\\SYSTEM") ||
-        makedir("C:\\NET") || makedir("C:\\TEMP")) fail();
+    upgrade=0;
+    say("\r\nWfW 3.11 Standard Mode / R5 / 286\r\n"
+        "Boot clean MS-DOS. 32 MiB free. Back up first.\r\n"
+        "U = Upgrade Windows 3.x   R = Restore   Esc = Quit\r\n"
+        "Press Y to install on a clean C: or select an option: $");
+    i=upper(key());
+    if(i=='R'){restore_old();return;}
+    if(i=='U')begin_upgrade();
+    else {
+        if(i!='Y')quit();
+        if (makedir("C:\\WINDOWS") || makedir("C:\\WINDOWS\\SYSTEM") ||
+            makedir("C:\\NET") || makedir("C:\\TEMP")) fail();
+    }
     for(i=0;i<256;i++) {
         c=i;
         for(j=0;j<8;j++) c=(c>>1)^((c&1)?0xedb88320UL:0);
@@ -211,5 +218,6 @@ void install(void) {
         while (k<ends[i]) { inflate(&files[k++]); say(".$"); }
         if (pos!=avail || getbytes(src,input,1)!=0 || closefile(src)) fail();
     }
+    if(upgrade)finish_upgrade();
     say("\r\nFiles verified. Remove floppy. See C:\\CONFIG.R5 and C:\\WFW.BAT.\r\n$");
 }

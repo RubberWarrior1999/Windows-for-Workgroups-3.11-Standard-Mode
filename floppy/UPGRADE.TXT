@@ -1,0 +1,46 @@
+WfW 3.11 Standard Mode R5 - Instalador del proyecto para 80286
+=============================================================
+
+Prueba privada. Respaldar el disco completo antes de usarlo. El programa
+trabaja en C: local bajo MS-DOS 6.22, con disquetes en A:. Arrancar DOS
+limpio, fuera de Windows, sin red, sin TSR innecesarios y sin archivos
+abiertos. Dejar 32 MiB libres como minimo. Desde C:\ ejecutar A:\INSTALL.
+
+Y instala en un disco de prueba limpio. U busca Windows 3.x en C:\WINDOWS
+y pide confirmar con Y. R restaura la carpeta anterior y tambien exige Y.
+Esc cancela antes de empezar o al cambiar de disquete.
+
+U acepta el perfil de Windows 3.0/3.0a, 3.1, 3.11 y WfW 3.1 con WIN.COM,
+WIN.INI, SYSTEM.INI, PROGMAN.EXE NE de Windows 3.x y SYSTEM\KRNL286.EXE.
+No se usa el SETUP de Microsoft. Se instala el escritorio R5 completo.
+La deteccion comprueba el formato, no autentica la edicion del producto.
+No se admite Windows 1.x, Windows 2.x ni otra carpeta de origen.
+
+Dejar libres C:\WINOLD, C:\R5SAVED, C:\R5WIN, C:\R5NET, C:\R5TEMP,
+C:\R5STAGE, C:\CONFIG.R5, C:\WFW.BAT y C:\GRPINIT.EXE.
+Esperar Files verified. La copia anterior queda en C:\WINOLD.
+Se conservan los directorios NET y TEMP que ya existan. En ese caso los
+archivos nuevos respectivos quedan en R5NET y R5TEMP. No se activa red.
+No se cambian CONFIG.SYS ni AUTOEXEC.BAT. Revisar HIMEM, FILES, BUFFERS y
+LASTDRIVE segun C:\CONFIG.R5. Guardar copias antes de ajustar el arranque.
+Evitar arrancar el Windows anterior desde AUTOEXEC.BAT. Reiniciar sin el
+disquete, ejecutar C:\WFW.BAT y comprobar los grupos, WIN /S y la salida.
+
+Se migran valores validos de [windows] de WIN.INI para Beep, BorderWidth,
+CursorBlinkRate, DoubleClickSpeed, KeyboardDelay y KeyboardSpeed. Si el
+archivo anterior mide 12 KiB o mas, queda solo en el respaldo. Se usan los
+grupos R5 y controladores del 286. No se activan los antiguos Run, Load,
+red, controladores ni grupos de inicio. Los grupos, datos, fuentes, ajustes
+de aplicaciones y archivos de la instalacion anterior se conservan en
+WINOLD. Revisar y trasladar datos personales. Reinstalar o volver a enlazar
+aplicaciones que dependan de rutas o bibliotecas antiguas antes de usarlas.
+No copiar encima las DLL ni SYSTEM.INI del sistema anterior.
+
+Si se interrumpe, no borrar nada. Comprobar con DIR las carpetas de C:.
+Si WINDOWS sigue siendo la anterior, se puede volver a ella. Si falta
+WINDOWS pero existe WINOLD, desde C:\ bajo DOS usar REN WINOLD WINDOWS.
+Si WINDOWS contiene R5UP.OK y existe WINOLD, usar A:\INSTALL y R.
+R conserva el sistema nuevo en C:\R5SAVED y recupera la carpeta anterior
+como C:\WINDOWS. No ejecutar WFW.BAT despues de restaurar. Restaurar cambios
+manuales de arranque desde sus copias. R no elimina auxiliares ni carpetas
+de datos. Si se duda del estado del disco restaurar el respaldo completo.
