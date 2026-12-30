@@ -2,6 +2,10 @@
 
 Los discos base siguen instalando el escritorio. Los complementos se generan por separado en carpetas nuevas. Necesitas medios propios, licencia para usarlos y un laboratorio aislado. Los protocolos y navegadores de época se prueban sin puerta de enlace, sin acceso público y sin información personal.
 
+## Navegar desde un 286
+
+Para navegar con un solo 286 usa [WEB286 3 y su pasarela moderna](WEB286.md). Instala TCP286 con el perfil B. El disquete WSWEB se genera por separado junto con el lector WEBVIEW.EXE y su biblioteca privada WS286.DLL. La prueba entre dos máquinas descrita más abajo corresponde a la demostración anterior.
+
 ## Generar las imágenes
 
 Usa las variables y el resultado de `prepare_media.py` de [INSTALACION.md](INSTALACION.md). TCP286 necesita los directorios de las dos distribuciones originales de Microsoft Network Client 3.0 en formato de disquete, con sus archivos todavía comprimidos. Wolverine utiliza TCP32B.EXE en inglés. El generador lo lee como ZIP y comprueba su huella, sus 31 entradas, su CRC y OEMSETUP.INF.

@@ -1,0 +1,26 @@
+export ACCEPT.1
+export BIND.2
+export CLOSESOCKET.3
+export CONNECT.4
+export GETPEERNAME.5
+export GETSOCKNAME.6
+export HTONL.8
+export HTONS.9
+export INET_ADDR.10
+export INET_NTOA.11
+export IOCTLSOCKET.12
+export LISTEN.13
+export NTOHL.14
+export NTOHS.15
+export RECV.16
+export SELECT.18
+export SEND.19
+export SOCKET.23
+export WSAASYNCSELECT.101
+export GETHOSTBYNAME.52
+export WSAGETLASTERROR.111
+export WSASETLASTERROR.112
+export WSASTARTUP.115
+export WSACLEANUP.116
+export __WSAFDISSET.151
+export WEP.500 resident

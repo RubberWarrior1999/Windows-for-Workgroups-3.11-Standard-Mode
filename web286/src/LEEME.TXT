@@ -1,0 +1,11 @@
+Instalar TCP286 B primero. Perfil opcional en CONFIG.TCP y AUTO.TCP.
+Desde DOS: A:\WEBSET.BAT y despues C:\WS286\WEB.BAT.
+En Archivo / Ejecutar: C:\WS286\WEBVIEW.EXE. Requiere pasarela.
+No usar con datos privados. Vease LEEME.md en el equipo moderno.
+DNS opcional. Agrega DNS.INI al final de C:\TCP286\TCPUTILS.INI
+solo si no existe [dnr]. Conserva antes una copia del original.
+Tras TCP286_READY, ejecuta A:\DNS.BAT una vez antes de Windows.
+Usa F4 para consultar un nombre. Necesitas un DNS en 192.0.2.1.
+WEB286 v3. Pasarela HTTP 192.0.2.1:8080 en red aislada.
+F2 Retro Hour, F3 Old Net, F5 actualizar, F6 direccion, F7 enlaces.
+F8 buscar si esta disponible. F9 atras, F10 adelante, Esc parar.

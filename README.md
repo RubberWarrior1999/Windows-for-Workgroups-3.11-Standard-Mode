@@ -2,7 +2,7 @@
 
 **Windows for Workgroups 3.11 en modo estándar de 16 bits sobre 80286 · revisión experimental R5**
 
-**Upgrade286 S2.** [Modos y offsets de WIN.COM](docs/UPGRADE-S2.md) · [TCP/IP opcional y WEB286](docs/TCPIP.md) · [Clientes Win16](docs/CLIENTES.md)
+**Upgrade286 S2.** [Modos y offsets de WIN.COM](docs/UPGRADE-S2.md) · [TCP/IP opcional y WEB286](docs/TCPIP.md) · [Clientes Win16](docs/CLIENTES.md) · [WEB286 3, navegación de texto en el 286](docs/WEB286.md)
 
 Consulta [actualización y recuperación](floppy/UPGRADE.TXT) antes de empezar. Desde la raíz de C bajo DOS limpio, ejecuta `A:\INSTALL.EXE` y elige U para migrar Windows 3.x, R para restaurarlo o Y para instalar en limpio. Trabaja sobre una copia del disco. Esta variante cambia el instalador del proyecto. No modifica SETUP de Microsoft.
 
