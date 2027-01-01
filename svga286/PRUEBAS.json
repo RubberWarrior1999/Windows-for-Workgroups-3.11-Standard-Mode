@@ -1,0 +1,16 @@
+{
+  "builds": {
+    "bl22": "d16115eeeb8a08b46e5a21ae77e2fac06997a8417d80026f2fe67b6ac1a0539a",
+    "ms15": "2686493e22f338abe148d0d1185f34380bfe77539d10259f23c4ccd903c5fe6e",
+    "ms16": "2daae91e86c5510635d84c9346d381a315b376f3a668ffcf0fa9ebf89904c048",
+    "ms17": "641c606a83dd78a0123f732af7a30c72c343cfbfbc11095858d75cb6254f4ed1"
+  },
+  "clipped_scan": 384,
+  "stack": 512,
+  "overlap": 392,
+  "copies": 258,
+  "text": 256,
+  "bank": 1024,
+  "comparison": 400,
+  "pointer": 256
+}

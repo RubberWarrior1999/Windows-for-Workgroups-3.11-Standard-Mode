@@ -1,0 +1,25 @@
+#include <windows.h>
+100 DIALOG 12, 14, 288, 206
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU | DS_SETFONT
+CAPTION "TCP286  |  Windows for Workgroups 3.11"
+FONT 8, "MS Sans Serif"
+BEGIN
+ LTEXT "TCP/IP para el 80286 en modo estandar", -1, 10, 7, 263, 10
+ GROUPBOX "Adaptador Ethernet ISA", -1, 9, 21, 270, 61
+ LTEXT "&Modelo", -1, 19, 37, 64, 10
+ COMBOBOX 105, 88, 34, 177, 85, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+ LTEXT "&Puerto E/S (hex)", -1, 19, 59, 64, 10
+ EDITTEXT 101, 88, 57, 44, 13, WS_TABSTOP | WS_BORDER | ES_AUTOHSCROLL
+ LTEXT "&IRQ", -1, 161, 59, 26, 10
+ EDITTEXT 102, 194, 57, 40, 13, WS_TABSTOP | WS_BORDER | ES_AUTOHSCROLL
+ GROUPBOX "Red local aislada  /  255.255.255.0", -1, 9, 86, 270, 58
+ LTEXT "Direccion I&P", -1, 19, 102, 70, 10
+ EDITTEXT 103, 98, 100, 112, 13, WS_TABSTOP | WS_BORDER | ES_AUTOHSCROLL
+ LTEXT "Servidor &DNS", -1, 19, 122, 70, 10
+ EDITTEXT 104, 98, 120, 112, 13, WS_TABSTOP | WS_BORDER | ES_AUTOHSCROLL
+ LTEXT "Opcional", -1, 218, 122, 50, 10
+ LTEXT "Usa los valores de tu tarjeta. No se configura una pasarela.", -1, 10, 150, 270, 10
+ LTEXT "Se guardara el arranque anterior en C:\\TCP286.", -1, 10, 162, 269, 10
+ DEFPUSHBUTTON "Ins&talar", IDOK, 153, 182, 58, 15
+ PUSHBUTTON "&Cancelar", IDCANCEL, 218, 182, 60, 15
+END

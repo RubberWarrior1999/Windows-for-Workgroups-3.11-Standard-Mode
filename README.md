@@ -2,7 +2,13 @@
 
 **Windows for Workgroups 3.11 en modo estándar de 16 bits sobre 80286 · revisión experimental R5**
 
-**Upgrade286 S2.** [Modos y offsets de WIN.COM](docs/UPGRADE-S2.md) · [TCP/IP opcional y WEB286](docs/TCPIP.md) · [Clientes Win16](docs/CLIENTES.md) · [WEB286 3, navegación de texto en el 286](docs/WEB286.md)
+**[Upgrade286 S3 · sonido y disquete EXTRAS](docs/S3.md)**
+
+* El primer disquete prepara el sonido de inicio de Windows para Sound Blaster 1.5. Antes de instalar pulsa **A** para cambiar los recursos o **A y N** si no hay una tarjeta compatible.
+* [SVGA286 R4](svga286/README.md) incluye los parches MS17 para ET4000AX y BL22 para GD5428. [EXTRAS](extras/EXTRAS.TXT) permite instalar vídeo o WEB286 por separado desde DOS y recuperar VGA.
+* [TCP286 ISA](tcp286-isa/README.md) reúne cinco perfiles de red probados en emulación y conserva la restauración mediante RETURN.BAT. [WEB286 3](docs/WEB286.md) necesita la pasarela moderna en una red aislada.
+
+**Referencias de S2.** [Modos y offsets de WIN.COM](docs/UPGRADE-S2.md) · [TCP/IP opcional y WEB286](docs/TCPIP.md) · [Clientes Win16](docs/CLIENTES.md) · [WEB286 3, navegación de texto en el 286](docs/WEB286.md)
 
 Consulta [actualización y recuperación](floppy/UPGRADE.TXT) antes de empezar. Desde la raíz de C bajo DOS limpio, ejecuta `A:\INSTALL.EXE` y elige U para migrar Windows 3.x, R para restaurarlo o Y para instalar en limpio. Trabaja sobre una copia del disco. Esta variante cambia el instalador del proyecto. No modifica SETUP de Microsoft.
 
@@ -18,7 +24,7 @@ Rebuild the 286 desktop from your own English installation media. Includes a 16-
 2. [Instala desde DOS en un equipo de prueba](docs/HARDWARE.md) o usa la opción de imagen FAT16 para una VM aislada. Hay juegos de **8 × 1,44 MB**, **10 × 1,2 MB** y **16 × 720 KB**. Elige uno. Arranca tu MS-DOS 6.22, inserta el primer disco y ejecuta `A:\INSTALL.EXE`.
 3. Para ampliar una imagen de laboratorio consulta [red y servidor](tools/NETWORK.es.md), [Mail y Schedule+](tools/GROUPWARE.es.md) y [el adaptador propio IPX286](ipx286/USO.es.md).
 
-**Alcance.** El instalador por disquetes entrega el escritorio VGA con teclado y arranque mediante `WIN /S`. El perfil completo de red y trabajo en grupo necesita etapas adicionales. La imagen histórica de 845 archivos se reproduce exactamente solo desde su entrada S99 identificada. Este repositorio no contiene esa imagen. Se probó la actualización desde WfW 3.1 en un 286 emulado y el juego final en un modelo DOS. Los disquetes S2 conservan 614 de los 615 componentes R5 y añaden el alias /2 en WIN.COM. El arranque de esos disquetes en hardware físico sigue pendiente de comprobación.
+**Alcance.** El instalador por disquetes entrega el escritorio VGA con teclado y arranque mediante `WIN /S`. El perfil completo de red y trabajo en grupo necesita etapas adicionales. La imagen histórica de 845 archivos se reproduce exactamente solo desde su entrada S99 identificada. Este repositorio no contiene esa imagen. Se probó la actualización desde WfW 3.1 en un 286 emulado y el juego final en un modelo DOS. Los archivos de entrada de S2 y S3 conservan 614 de los 615 componentes R5 y añaden el alias /2 en WIN.COM. El arranque de esos disquetes en hardware físico sigue pendiente de comprobación.
 
 ## Ingeniería y resultados
 

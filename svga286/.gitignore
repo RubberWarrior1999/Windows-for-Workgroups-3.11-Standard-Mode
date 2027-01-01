@@ -1,0 +1,9 @@
+*.drv
+*.DRV
+*.img
+*.IMG
+*.exe
+*.EXE
+*.bin
+__pycache__/
+work/

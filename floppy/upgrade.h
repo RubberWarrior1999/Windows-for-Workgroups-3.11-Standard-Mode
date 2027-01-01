@@ -115,6 +115,7 @@ static void settings(void){
         if(!inside)continue;
         for(i=0;i<6;i++)if(starts(src,keys[i])){
             q=src;while(*q++!='=');
+            if(!i&&audio)continue; /* Keep the new template's Beep=yes. */
             if(i?number(q,(i==2||i==3)?1:0,hi[i]):(equal(q,"yes")||equal(q,"no")))values[i]=q;
         }
     }

@@ -27,12 +27,13 @@ static int putbytes(int,byte *,word);
 typedef struct { char *name; dword size, crc; } File;
 #include "files.h"
 static byte win[32768], input[512], lengths[320];
+static word audio;
 static word pos, avail, bitbuf, nbits, wp;
 static int src, dst;
 static dword count, limit, crc, table[256];
 #include "upgrade.h"
 static void fail(void) {
-    say("\r\nError: check floppy, free space and destination. Partial files may remain.\r\n$");
+    say("\r\nError. Check disks. Partial files possible.\r\n$");
     quit();
 }
 static word nextbyte(void) {
@@ -184,15 +185,69 @@ static void inflate(File *file) {
     if (closefile(f) || count!=limit || ~crc!=file->crc) fail();
 }
 
+/* After CRC and disk verification reuse the DEFLATE window. The manifest
+   authenticates the input template, which we keep for DOS recovery. */
+static void configure_audio(void) {
+    char *ini=upgrade?NEW "\\SYSTEM.INI":LIVE "\\SYSTEM.INI";
+    char *backup=upgrade?NEW "\\SYSTEM.S2":LIVE "\\SYSTEM.S2";
+    char *temp=upgrade?NEW "\\SYSTEM.S3":LIVE "\\SYSTEM.S3";
+    char *s=(char*)win,*start=s+8192,*p=start;
+    int n,seen=0;
+    if(!audio)return;
+    if(!missing(backup)||!missing(temp))fail();
+    n=readsmall(ini,win,4096);
+    if(n<=0)fail();
+    while(*s){
+        if(s==(char*)win||s[-1]=='\n'){
+            if(starts(s,"wave=")||starts(s,"midi=")||starts(s,"[sndblst.drv]"))fail();
+            if(starts(s,"[drivers]\r\n")){
+                if(seen++)fail();
+                p=append(p,"[drivers]\r\nwave=sndblst2.drv\r\nmidi=sndblst2.drv\r\n");
+                s+=11;
+                continue;
+            }
+        }
+        *p++=*s++;
+    }
+    if(!seen||s!=(char*)win+n)fail();
+    p=append(p,"\r\n[sndblst.drv]\r\nport=");
+    p=append(p,audio<=2?"220":"240");
+    p=append(p,audio&1?"\r\nint=5":"\r\nint=7");
+    p=append(p,"\r\ndmachannel=1\r\n");
+    store_new(temp,(byte*)start,p-start);
+    if(movefile(ini,backup))fail();
+    if(movefile(temp,ini)){
+        if(movefile(backup,ini))say("\r\nRestore SYSTEM.S2 to SYSTEM.INI.$");
+        fail();
+    }
+    say("\r\nAudio on. Backup SYSTEM.S2.$");
+}
+
 void install(void) {
     word i,j,k=0;
     dword c;
-    upgrade=0;
+    upgrade=0;audio=1;
+    for(;;){
     say("\r\nWfW 3.11 Standard Mode / R5 / 286\r\n"
         "Boot clean MS-DOS. 32 MiB free. Back up first.\r\n"
-        "U = Upgrade Windows 3.x   R = Restore   Esc = Quit\r\n"
-        "Press Y to install on a clean C: or select an option: $");
+        "A = Audio: $");
+    if(!audio)say("Off\r\n$");
+    else{
+        say("Sound Blaster 1.5 DMA1 $");
+        say(audio<=2?"220h $":"240h $");
+        say(audio&1?"IRQ5\r\n$":"IRQ7\r\n$");
+    }
+    say("No SB? A then N.\r\n"
+        "U Upgrade 3.x   R Restore   Esc Quit\r\n"
+        "Y = Clean install on C: $");
     i=upper(key());
+    if(i!='A')break;
+    say("\r\nSB DMA1. Match jumpers.\r\n"
+        "1 220h IRQ5   2 220h IRQ7   3 240h IRQ5   4 240h IRQ7\r\n"
+        "N Off   Esc Back: $");
+    do{i=upper(key());}while(i!=27&&i!='N'&&(i<'1'||i>'4'));
+    if(i!=27)audio=i=='N'?0:i-'0';
+    }
     if(i=='R'){restore_old();return;}
     if(i=='U')begin_upgrade();
     else {
@@ -218,6 +273,7 @@ void install(void) {
         while (k<ends[i]) { inflate(&files[k++]); say(".$"); }
         if (pos!=avail || getbytes(src,input,1)!=0 || closefile(src)) fail();
     }
+    configure_audio();
     if(upgrade)finish_upgrade();
     say("\r\nFiles verified. Remove floppy. See C:\\CONFIG.R5 and C:\\WFW.BAT.\r\n$");
 }

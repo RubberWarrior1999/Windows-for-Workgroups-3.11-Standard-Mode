@@ -1,0 +1,15 @@
+TCP286 para Windows for Workgroups 3.11 R5, 80286 y MS-DOS 6.22
+Haz una copia del disco duro. Usa una tarjeta ISA en una red aislada.
+En el Administrador de programas abre Archivo > Ejecutar, A:\SETUP.EXE.
+Elige el modelo, puerto, IRQ, IP privada /24 y DNS local opcional.
+Probados en VM: NE1000, NE2000, EtherLink III 3C509B, EtherLink II
+3C503 y WD8003E. Para estas dos ultimas los valores son fijos:
+puerto 300h e IRQ 3, 3C503 usa pio_byte y WD8003E RAM D000h.
+EtherLink 16 e Intel EtherExpress 16 (exp.) solo tienen pruebas de
+instalador. Auto deja la IRQ al controlador. No hay autodeteccion.
+Para IP fija consulta PROTOCOL.INI. IPCONFIG muestra datos DHCP.
+Elige Instalar, confirma, retira el disquete y reinicia cuando sea seguro.
+Para recuperar el arranque, sal a DOS y usa C:\TCP286\RETURN.BAT.
+Si DOS no arranca normalmente pulsa F5 al inicio de MS-DOS 6.22.
+Se conservan C:\TCP286 y los respaldos. No reinstales sobre esa carpeta.
+No instales sobre otra pila. Para el metodo DOS NE2000 lee TCP286.TXT.

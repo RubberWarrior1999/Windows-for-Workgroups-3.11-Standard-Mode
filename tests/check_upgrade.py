@@ -88,8 +88,12 @@ def execute(directory, original, keys, *, failure="", initial_dirs=()):
                 folders.add(name)
             else:
                 if fn==0x5b:
-                    assert drive=='C' and name.startswith(('R5STAGE/','R5WIN/','R5NET/','R5TEMP/'))
-                    assert name.rpartition("/")[0] in folders
+                    assert drive=='C'
+                    if 'U' in keys:
+                        assert name.startswith(('R5STAGE/','R5WIN/','R5NET/','R5TEMP/'))
+                    else:
+                        assert name in allowed
+                    assert '/' not in name or name.rpartition("/")[0] in folders
                     if name in dest:return err()
                     dest[name]=bytearray()
                 if name not in volume:return err(2)
@@ -108,11 +112,22 @@ def execute(directory, original, keys, *, failure="", initial_dirs=()):
         elif fn==0x4c:
             status=get(AX)&255;uc.emu_stop()
         else:raise RuntimeError(hex(fn))
+    allowed=set(json.loads((directory/'FILES.json').read_bytes())['files'])|{'WINDOWS/SYSTEM.S3'}
     cpu.hook_add(UC_HOOK_INTR,interrupt)
     cpu.emu_start(get(CS)*16+h[10],0xfffff,timeout=600_000_000)
     assert status in (0,1)
     if status==0:assert not handles
     return status,{p:bytes(v)for p,v in dest.items()},folders,disk+1,''.join(log)
+
+def check_audio(files,port=220,irq=5):
+    template=files['WINDOWS/SYSTEM.S2']
+    key=b'[drivers]\r\n'
+    assert template.count(key)==1
+    ini=template.replace(key,key+b'wave=sndblst2.drv\r\nmidi=sndblst2.drv\r\n')
+    ini+=f'\r\n[sndblst.drv]\r\nport={port}\r\nint={irq}\r\ndmachannel=1\r\n'.encode()
+    assert files['WINDOWS/SYSTEM.INI']==ini and 'WINDOWS/SYSTEM.S3' not in files
+    assert b'systemstart=chimes.wav' in files['WINDOWS/WIN.INI'].lower()
+    assert b'beep=yes' in files['WINDOWS/WIN.INI'].lower()
 
 def check(directory,files,failures=True):
     status,d,dirs,_,_=execute(directory,files,"UN")
@@ -131,8 +146,10 @@ def check(directory,files,failures=True):
         key='WINOLD/'+q[8:] if q.startswith('WINDOWS/') else q
         assert d[key]==v,key
     manifest=json.loads((directory/'FILES.json').read_bytes())['files']
+    check_audio(d)
     for q,digest in manifest.items():
         key=q
+        if q=='WINDOWS/SYSTEM.INI':key='WINDOWS/SYSTEM.S2'
         if q=='WINDOWS/WIN.INI':key='R5STAGE/WIN.BAS' if 'R5STAGE/WIN.BAS' in d else q
         if q.partition('/')[0] in ('NET','TEMP') and any(p.startswith(q.partition('/')[0]+'/')for p in files):
             key='R5'+q

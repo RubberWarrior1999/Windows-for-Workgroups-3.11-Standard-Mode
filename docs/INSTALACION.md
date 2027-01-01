@@ -59,7 +59,7 @@ python -m pip install unicorn==2.1.4
 python -B tests\check_dos.py "$d\1440K"
 ```
 
-El juego predeterminado incorpora U, R y el alias /2. Lee [los cambios de WIN.COM y las pruebas](UPGRADE-S2.md). Para verificar el selector y ensayar la actualización con una copia local anterior usa
+El juego predeterminado incorpora U, R y el alias /2. Revisa [el sonido al inicio y los complementos de S3](S3.md) antes de instalar. Lee [los cambios de WIN.COM y las pruebas](UPGRADE-S2.md). Para verificar el selector y ensayar la actualización con una copia local anterior usa
 
 ```powershell
 python -B tests\check_modes.py "$d\desktop-r5.img"

@@ -1,0 +1,12 @@
+S3 - WfW 3.11 Standard Mode on 286
+INSTALL.EXE enables Windows Start (CHIMES.WAV) on Sound Blaster 1.5
+at 220h, IRQ 5, DMA 1. No hardware detection. Check jumpers and conflicts.
+Before Y (clean) or U (upgrade), use A to select another configuration
+or N inside that menu to omit the wave driver. Read the selected profile
+on the main screen. Use DOS 6.22, configure HIMEM and reboot as usual.
+Start C:\WFW.BAT. Use speakers on the card. No PC speaker playback.
+From DOS, to undo the audio change after successful installation:
+  CD \WINDOWS
+  IF EXIST SYSTEM.S2 COPY SYSTEM.INI SYSTEM.SAV
+  IF EXIST SYSTEM.S2 COPY SYSTEM.S2 SYSTEM.INI
+Use a free backup name if SYSTEM.SAV already exists. Do not overwrite it.

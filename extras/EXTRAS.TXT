@@ -1,0 +1,20 @@
+R5 S3 - OPTIONAL DISK. Finish Windows first. Make a full backup.
+From clean MS-DOS 6.22 with Windows closed, choose only what you need.
+
+A:\VIDEO T       Tseng ET4000AX, MS17, 640x480x256
+A:\VIDEO C       Cirrus GD5428, BL22, 640x480x256
+A:\VIDEO R       Restore the saved VGA setup from DOS
+
+Use one matching adapter only. Original display.drv must be VGA.DRV.
+Test with WIN /S /B. If Windows fails, boot DOS with F5 and use VIDEO R.
+If the INI changed, save a copy and manually restore the display settings
+from C:\WINDOWS\SYSTEM.VGA. Never overwrite newer settings blindly.
+
+A:\WEBSET.BAT    Install WEB286 3 independently from DOS after TCP286
+C:\WS286\WEB.BAT Start Windows with the private network library
+File > Run       C:\WS286\WEBVIEW.EXE
+
+The browser needs the modern WEB286 gateway at 192.0.2.1:8080 on an
+isolated network. Never bridge the old machine to the Internet. Do not
+replace your DOS startup files with CONFIG.TCP or AUTO.TCP. Use TCP286
+SETUP.EXE on the separate network disk. See docs/WEB286.md on the host.

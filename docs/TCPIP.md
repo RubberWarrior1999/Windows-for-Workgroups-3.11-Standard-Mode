@@ -2,6 +2,10 @@
 
 Los discos base siguen instalando el escritorio. Los complementos se generan por separado en carpetas nuevas. Necesitas medios propios, licencia para usarlos y un laboratorio aislado. Los protocolos y navegadores de época se prueban sin puerta de enlace, sin acceso público y sin información personal.
 
+## Edición ISA para cinco tarjetas
+
+La [segunda etapa de TCP286](../tcp286-isa/BUILD.md) toma el disquete de referencia generado abajo. La nueva imagen se instala desde Windows con A:\SETUP.EXE. Lee los [requisitos de arranque](../tcp286-isa/README.md). Sigue solo un método en cada instalación. El procedimiento manual de esta página corresponde al disco de referencia.
+
 ## Navegar desde un 286
 
 Para navegar con un solo 286 usa [WEB286 3 y su pasarela moderna](WEB286.md). Instala TCP286 con el perfil B. El disquete WSWEB se genera por separado junto con el lector WEBVIEW.EXE y su biblioteca privada WS286.DLL. La prueba entre dos máquinas descrita más abajo corresponde a la demostración anterior.

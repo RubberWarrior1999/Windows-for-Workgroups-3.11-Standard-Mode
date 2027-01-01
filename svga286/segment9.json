@@ -1,0 +1,16 @@
+{
+  "original": "3e2b9779ae4057fef5bf71ee51d9ca26b82103964362327fb5975f6fa00226fc",
+  "ms16": "3e2b9779ae4057fef5bf71ee51d9ca26b82103964362327fb5975f6fa00226fc",
+  "ms17": "06a5c379693dc79b5b7c2c03d475f31fc6d175de7235351e8253207a3535abf6",
+  "retained_fixups": 5,
+  "offsets_vs_ms16": [
+    "0xf27",
+    "0xf28",
+    "0xf29",
+    "0x1318",
+    "0x1319",
+    "0x131a"
+  ],
+  "additional_bytes": 30,
+  "original_return": "b80100"
+}

@@ -1,0 +1,18 @@
+{
+  "bl22": {
+    "code": "fd96cf74e0effab254fda392dda0befd7b004190d11301f591268472027d5293",
+    "output": "d16115eeeb8a08b46e5a21ae77e2fac06997a8417d80026f2fe67b6ac1a0539a"
+  },
+  "ms16": {
+    "code": "2c847d9aedac5a2a30074a5b57ec51d231565947dfc9f1bcd286726bd16c46fb",
+    "output": "2daae91e86c5510635d84c9346d381a315b376f3a668ffcf0fa9ebf89904c048"
+  },
+  "ms17": {
+    "code": "2c847d9aedac5a2a30074a5b57ec51d231565947dfc9f1bcd286726bd16c46fb",
+    "output": "641c606a83dd78a0123f732af7a30c72c343cfbfbc11095858d75cb6254f4ed1"
+  },
+  "ms15": {
+    "code": "cfcb4cf1b48a3b9300b8a8028b057cafde349808ae70dc43e893a0100112871e",
+    "output": "2686493e22f338abe148d0d1185f34380bfe77539d10259f23c4ccd903c5fe6e"
+  }
+}

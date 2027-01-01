@@ -11,10 +11,21 @@ from unicorn.x86_const import (UC_X86_REG_AX as AX, UC_X86_REG_BX as BX,
     UC_X86_REG_EFLAGS as FLAGS)
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floppies import read_floppy, sha
+from check_upgrade import execute, check_audio
 
 
 def exercise(directory, mode):
     manifest = json.loads((directory / "FILES.json").read_bytes())
+    if mode in ("normal", "silent", "alternate"):
+        keys = {"normal":"Y", "silent":"ANY", "alternate":"A4Y"}[mode]
+        rc, files, _, count, _ = execute(directory, {}, keys)
+        assert rc == 0 and count == len(manifest["volumes"])
+        if mode != "silent":
+            check_audio(files, *((240,7) if mode=="alternate" else (220,5)))
+            files["WINDOWS/SYSTEM.INI"] = files.pop("WINDOWS/SYSTEM.S2")
+        assert {k:sha(v) for k,v in files.items()} == manifest["files"]
+        print(mode, "PASS", len(files), flush=True)
+        return
     disks = [dict(read_floppy(p)[2]) for p in sorted(directory.glob("WFW*.IMG"))]
     exe = disks[0]["INSTALL.EXE"]
     if mode == "damage":
@@ -102,15 +113,11 @@ def exercise(directory, mode):
 
     cpu.hook_add(UC_HOOK_INTR, interrupt)
     cpu.emu_start(get(CS)*16+h[10], 0xfffff, timeout=600_000_000)
-    if mode == "normal":
-        assert status == 0 and not handles and disk == len(disks)-1
-        assert {k: sha(v) for k,v in dest.items()} == manifest["files"]
-    else:
-        assert status == 1
-        if mode == "cancel":
-            assert not folders and not dest
-        if mode == "existing":
-            assert list(dest.values()) == [b"original"]
+    assert status == 1
+    if mode == "cancel":
+        assert not folders and not dest
+    if mode == "existing":
+        assert list(dest.values()) == [b"original"]
     print(mode, "PASS", len(dest), flush=True)
 
 
@@ -118,5 +125,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path)
     opts = parser.parse_args()
-    for test in ["cancel", "existing", "damage", "normal"]:
+    for test in ["cancel", "existing", "damage", "normal", "silent", "alternate"]:
         exercise(opts.directory, test)

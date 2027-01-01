@@ -109,6 +109,12 @@ def standard_alias(win):
 
 def generate(args):
     items = payload(args.disk.read_bytes())
+    if not (b'systemstart=chimes.wav' in items['WINDOWS/WIN.INI'].lower()
+            and b'beep=yes' in items['WINDOWS/WIN.INI'].lower()
+            and items['WINDOWS/SYSTEM/SNDBLST2.DRV']
+            and sha(items['WINDOWS/SYSTEM/CHIMES.WAV']) ==
+            '84798041819704f56ec141ecf2cdc12b95eb8b2c5b4315ba84cab89b820e6060'):
+        raise ValueError("Missing R5 startup sound or driver")
     if not args.original_switches:
         items["WINDOWS/WIN.COM"] = standard_alias(items["WINDOWS/WIN.COM"])
     geometry = GEOMETRY[args.size]
@@ -143,6 +149,8 @@ def generate(args):
             files["RED55.TXT"] = note.replace("\n", "\r\n").encode("ascii")
             note = (ROOT / "floppy" / "UPGRADE.TXT").read_text(encoding="ascii")
             files["UPGRADE.TXT"] = note.replace("\n", "\r\n").encode("ascii")
+            note = (ROOT / "floppy" / "SOUND.TXT").read_text(encoding="ascii")
+            files["SOUND.TXT"] = note.replace("\n", "\r\n").encode("ascii")
             cluster = spc * 512
             if sum((len(b) + cluster - 1) // cluster * cluster for b in files.values()) > capacity:
                 raise ValueError("Host files exceed the first disk's free clusters")
@@ -172,5 +180,5 @@ if __name__ == "__main__":
     parser.add_argument("--size", type=int, choices=GEOMETRY, default=1440)
     parser.add_argument("--watcom", type=Path, required=True)
     parser.add_argument("--nasm", type=Path, required=True)
-    parser.add_argument("--original-switches",action="store_true",help="Reproduce the first Upgrade286 release before /2 support")
+    parser.add_argument("--original-switches",action="store_true",help="Keep the original WIN.COM switches without /2, retaining the S3 installer")
     generate(parser.parse_args())
